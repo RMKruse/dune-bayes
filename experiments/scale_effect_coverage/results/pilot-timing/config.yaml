@@ -1,0 +1,17 @@
+experiment: scale_effect_coverage_pilot_timing
+seed: 18401
+# Provisional mean-field training contract, used for timing only. The frozen
+# contract for every method is fixed at the GitHub #190 freeze point.
+architecture:
+  hidden_dims: [32, 32]
+  activation: tanh
+  prior_scale: 1.0
+training:
+  epochs: 800
+  learning_rate: 0.01
+  warmup_epochs: 40
+# One thread per fit: the confirmation runs one dataset per worker process.
+threads: 1
+artifacts:
+  root: runs
+  run_name: pilot-timing

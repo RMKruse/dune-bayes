@@ -1,0 +1,34 @@
+{
+  "cpu_count": 15,
+  "draw_seconds": {
+    "max": 0.151054167188704,
+    "median": 0.13642852101475
+  },
+  "fit_seconds": {
+    "max": 1.951793417101726,
+    "median": 1.8350617289543152,
+    "p90": 1.8797365538077428
+  },
+  "fits": 40,
+  "non_finite_fits": 0,
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "projection": {
+    "fallback_per_cell": {
+      "datasets_per_cell": 300,
+      "mean_field_cpu_hours": 0.32865284375535947,
+      "mean_field_wall_clock_hours": 0.02347520312538282
+    },
+    "per_cell": {
+      "datasets_per_cell": 500,
+      "mean_field_cpu_hours": 0.5477547395922657,
+      "mean_field_wall_clock_hours": 0.0391253385423047
+    }
+  },
+  "protocol_sha256": "70b832b7885e645d10fb634d8f3fa9546c51a4b20cba05e379e1cbe1b17b5e5e",
+  "protocol_version": 1,
+  "scope": "Mean-field fit plus contrast draws only. Joint last-layer, spline BAMLSS, ensemble, and conditional NUTS timings on these pilot seeds are added by #187/#188 before the #190 freeze.",
+  "smoke": false,
+  "threads": 1,
+  "torch_version": "2.12.0",
+  "workers": 14
+}
