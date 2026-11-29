@@ -330,7 +330,35 @@ secondary, biased evidence proxy. No literal Bayes Factors (ADR-0001).
   post-hoc correction to make intervals look calibrated.
   Recovery comparisons use **centered truth vs centered posterior draws** (shape
   functions are identified only up to level; the intercept's coverage is
-  assessed separately).
+  assessed separately). The within-dataset quantity measured here is
+  **effect-band coverage**; contrast coverage across datasets is distinct.
+- **Effect-band coverage** — within one fitted dataset, the fraction of
+  evaluation-grid points whose centered epistemic effect band contains the
+  centered true effect. _Avoid_ unqualified "coverage" when contrast coverage is
+  also in play.
+- **Scale effect** — a feature's shape-function contribution to the family's
+  scale parameter (σ for Normal). Its uncertainty is **epistemic**, even though
+  σ itself describes aleatoric response noise.
+- **Raw-scale contrast** — the difference between one feature's contributions
+  to a distributional parameter's pre-link predictor at two covariate values.
+  Additivity makes it free of centering, the intercept, and every other
+  feature's contribution; it is comparable only between fits sharing that
+  parameter's link. _Avoid_ "slope" for nonlinear effects.
+- **Response-scale contrast** — the change in a distributional parameter on its
+  natural scale (for the Normal scale, the conditional standard deviation σ)
+  when one feature moves between two values while every other covariate stays
+  at the reference profile. It is the contrast compared across models whose
+  links differ.
+- **Reference profile** — the fixed values of the non-contrasted covariates at
+  which a response-scale contrast is evaluated. Through a nonlinear link, the
+  intercept and the other features' contributions at this profile change the
+  contrast's value and uncertainty.
+- **Contrast coverage** — the fraction of independent simulated datasets whose
+  credible interval for a contrast contains its true value: a
+  repeated-sampling property. It differs from effect-band coverage (one dataset,
+  many grid points) and from fixed-dataset posterior agreement with NUTS, which
+  validates an approximation rather than frequentist calibration. A failed fit
+  counts as a miss.
 - **Effect plot vs response plot (band-by-view)** — *per-feature effect plots*
   show a **centered, epistemic-only** credible ribbon (each posterior-sampled
   curve mean-centered over the data before quantiles; isolates shape uncertainty;

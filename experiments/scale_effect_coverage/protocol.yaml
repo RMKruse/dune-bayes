@@ -1,0 +1,192 @@
+# Frozen study protocol: can scale-effect intervals be trusted when predictors
+# are correlated? Wayfinder map GitHub #184; decided in GitHub #185.
+#
+# Every threshold, seed range, and outcome rule below was agreed before any
+# pilot or confirmatory fit. Changing a value requires a new protocol_version
+# and a recorded decision; never edit this file after a confirmation seed has
+# been used. PROTOCOL.md explains each block in prose.
+protocol_version: 1
+study: scale_effect_coverage
+github:
+  map: 184
+  decision: 185
+  freeze_ticket: 190
+family: normal
+links:
+  # DUNE's Normal scale link. Comparators with another positive link (spline
+  # BAMLSS: log) are compared only on the response scale.
+  location: identity
+  scale: softplus_plus_eps
+nominal_level: 0.90
+
+data:
+  covariates:
+    names: [x1, x2, x3, x4]
+    copula: gaussian
+    marginal: uniform
+    support: [-1.0, 1.0]
+    # Copula correlation rho applies to this pair only; x3 and x4 are independent.
+    correlated_pair: [x1, x2]
+  truth:
+    # Each effect is amplitude * basis(frequency * pi * x) with basis sin or cos.
+    # Under uniform[-1, 1] marginals every listed effect has population mean 0,
+    # so truths are centered without per-dataset adjustment.
+    location:
+      intercept: 0.3
+      effects:
+        x1: {kind: sin, amplitude: 1.0, frequency: 1.0}
+        x2: {kind: cos, amplitude: 0.6, frequency: 1.0}
+        x3: {kind: sin, amplitude: 0.5, frequency: 1.0}
+        x4: {kind: zero}
+    raw_scale:
+      intercept: -0.43
+      effects:
+        x1: {kind: sin, amplitude: 0.5, frequency: 0.5}
+        x2: {kind: zero}
+        x3: {kind: zero}
+        x4: {kind: cos, amplitude: 0.3, frequency: 1.0}
+  rows:
+    train: 256
+    validation: 128
+    test: 2048
+
+cells:
+  A: {rho: 0.0, role: negative_control}
+  B: {rho: 0.85, role: correlated}
+# The same data seed yields the same latent draws in both cells; cells differ
+# only through rho, so cell contrasts are paired.
+common_random_numbers: true
+
+estimands:
+  primary: response_scale_contrast
+  mechanism: raw_scale_contrast
+  contrasts:
+    x1: {a: -0.5, b: 0.5, effect: nonzero}
+    x2: {a: -0.5, b: 0.5, effect: "null"}
+  # Values of every non-contrasted covariate during a contrast.
+  reference_profile: {x1: 0.0, x2: 0.0, x3: 0.0, x4: 0.0}
+  # Verified against dgp.true_contrasts by the protocol tests.
+  truth:
+    x1: {raw_scale: 0.7071067811865475, response_scale: 0.33083985177594616}
+    x2: {raw_scale: 0.0, response_scale: 0.0}
+  interval:
+    type: equal_tailed
+    mass: 0.90
+    draws: 4000
+
+methods:
+  # Integer ids feed SeedSequence([data_seed, method_id, member]).
+  data: {id: 0, role: data_generation}
+  mean_field: {id: 1, role: deficit_reference, interval: coherent_variational_draws}
+  shared_basis: {id: 2, role: basis_fit_for_curvature_variants}
+  diagonal_curvature: {id: 3, role: mechanism_control, interval: gaussian_draws}
+  block_curvature: {id: 4, role: mechanism_control, interval: gaussian_draws}
+  full_curvature: {id: 5, role: candidate_repair, interval: gaussian_draws}
+  spline_bamlss: {id: 6, role: noninferiority_reference, interval: mcmc_draws_log_link}
+  additive_ensemble: {id: 7, role: context_only, interval: between_fit_spread}
+  conditional_nuts: {id: 8, role: validity_gate, interval: mcmc_draws}
+
+replications:
+  per_cell: 500
+  fallback_per_cell: 300
+  # Mechanical rule applied at the freeze point from pilot timings of every method.
+  fallback_trigger:
+    projected_wall_clock_hours_above: 24
+    workers: 14
+
+seeds:
+  pilot_data: {first: 18401, last: 18420}
+  confirmation_data: {first: 185001, last: 185500}
+  confirmation_data_fallback: {first: 185001, last: 185300}
+  nuts_subset: {first: 185001, last: 185010}
+  method_seed: "SeedSequence([data_seed, method_id, member])"
+
+decision_rules:
+  calibrated:
+    lower_bound: {interval: wilson, sides: one, confidence: 0.95, at_least: 0.85}
+    point_estimate_at_most: 0.95
+    above_point_ceiling: conservative
+  material_deficit:
+    point_estimate_at_most: 0.80
+    upper_bound: {interval: wilson, sides: two, confidence: 0.95, below: 0.85}
+  failures:
+    primary: count_as_miss
+    secondary: complete_case
+  informative_width:
+    contrast: x1
+    scale: response_scale
+    applies_to: each_cell
+    median_width_ratio_vs_spline_at_most: 1.25
+    sign_detection_minus_spline_at_least: -0.10
+    wrong_sign_rate_at_most: 0.02
+  spline_noninferiority:
+    contrasts: [x1, x2]
+    applies_to: each_cell
+    difference: full_curvature_minus_spline_bamlss
+    interval: tango_paired
+    sides: one
+    confidence: 0.95
+    lower_bound_at_least: -0.05
+  predictive_cost:
+    comparison: full_curvature_vs_mean_field
+    applies_to: each_cell
+    paired_median_relative_crps_at_most: 0.01
+    paired_median_relative_nll_at_most: 0.01
+  paired_improvement:
+    comparison: full_curvature_vs_mean_field
+    test: exact_mcnemar
+    sides: one
+    alpha: 0.05
+  covariance_mechanism:
+    comparison: full_curvature_vs_diagonal_curvature
+    test: exact_mcnemar
+    sides: one
+    alpha: 0.05
+    if_diagonal_calibrated: claim_limited_to_joint_last_layer_refit
+  nuts_validity_gate:
+    datasets: nuts_subset
+    passing_datasets_per_cell_at_least: 9
+    contrasts: [x1, x2]
+    scales: [response_scale, raw_scale]
+    width_ratio_full_to_nuts: {at_least: 0.8, at_most: 1.25}
+    center_difference_nuts_widths_at_most: 0.25
+    nuts_contract: {r_hat_at_most: 1.01, bulk_ess_at_least: 400, divergences_at_most: 0}
+    nuts_contract_failure: exclude_and_report
+  reported_only:
+    - cpu_cost_vs_spline_bamlss
+    - predictive_scores_vs_spline_bamlss
+    - additive_ensemble_between_fit_spread
+    - block_versus_full_curvature_coupling
+
+outcomes:
+  methods_paper:
+    all_of:
+      - material_deficit: {method: mean_field, cell: B, contrasts: any_primary}
+      - calibrated: {method: full_curvature, cells: [A, B], contrasts: [x1, x2]}
+      - paired_improvement: {cell: B, contrast: deficient}
+      - informative_width
+      - spline_noninferiority
+      - predictive_cost
+      - nuts_validity_gate: {method: full_curvature}
+  limitations_paper:
+    all_of:
+      - material_deficit: {method: mean_field, cell: B, contrasts: any_primary}
+      - calibrated: {method: spline_bamlss, cell: B, contrast: deficient}
+      - methods_paper: not_met
+    if_cell_A_also_materially_deficient: do_not_attribute_to_correlation
+  stop:
+    otherwise: true
+  human_review: downgrade_only
+  six_coefficient_reproduction: illustrative_not_gating
+
+freeze:
+  ticket: 190
+  before: first_confirmation_seed
+  fixes:
+    - replications_per_cell
+    - training_contracts
+    - code_commit
+    - protocol_sha256
+  interim_looks: none
+  failed_validity_gate: run_and_label_failed_validity
+  infrastructure_reruns: same_seed_after_recorded_repair
