@@ -1,0 +1,92 @@
+{
+  "checks": {
+    "archived_nuts_contract": true,
+    "diagonal_curvature_ok": true,
+    "full_curvature_ok": true,
+    "hessian_parity": true,
+    "log_joint_parity": true,
+    "mode_converged": true
+  },
+  "credible_mass": 0.9,
+  "exploratory": {
+    "full_curvature": [
+      -0.128,
+      0.448
+    ],
+    "mean_field": [
+      0.023,
+      0.295
+    ],
+    "nuts": [
+      -0.139,
+      0.456
+    ]
+  },
+  "max_abs_difference": {
+    "full_curvature": 0.00013125825230081434,
+    "mean_field": 0.0004364308416843418,
+    "nuts": 0.00020460177241932165
+  },
+  "parameter": "x2_weight[raw_scale]",
+  "reproduced": {
+    "full_curvature": [
+      -0.1278687417476992,
+      0.44812774801778327
+    ],
+    "mean_field": [
+      0.02343643084168434,
+      0.29490490108728407
+    ],
+    "nuts": [
+      -0.13911479216493156,
+      0.4557953982275807
+    ]
+  },
+  "reproduces": {
+    "full_curvature": true,
+    "mean_field": true,
+    "nuts": true
+  },
+  "sign_conclusion_changes": true,
+  "signs": {
+    "diagonal_curvature": "positive",
+    "full_curvature": "includes_zero",
+    "mean_field": "positive",
+    "nuts": "includes_zero",
+    "nuts_rerun": "includes_zero"
+  },
+  "summary": {
+    "diagonal_curvature": {
+      "max_abs_center_shift_nuts_widths": 0.11324779760025966,
+      "max_width_ratio_to_nuts": 0.9128076690856168,
+      "median_width_ratio_to_nuts": 0.5041535061508281,
+      "min_width_ratio_to_nuts": 0.42411896087542506
+    },
+    "full_curvature": {
+      "max_abs_center_shift_nuts_widths": 0.11324779760025966,
+      "max_width_ratio_to_nuts": 0.9999148834011393,
+      "median_width_ratio_to_nuts": 0.967093019156988,
+      "min_width_ratio_to_nuts": 0.9243896374553415
+    },
+    "mean_field": {
+      "max_abs_center_shift_nuts_widths": 0.059872239993938384,
+      "max_width_ratio_to_nuts": 0.8988186405227084,
+      "median_width_ratio_to_nuts": 0.47012942842886696,
+      "min_width_ratio_to_nuts": 0.4116839079472813
+    },
+    "nuts": {
+      "max_abs_center_shift_nuts_widths": 0.0,
+      "max_width_ratio_to_nuts": 1.0,
+      "median_width_ratio_to_nuts": 1.0,
+      "min_width_ratio_to_nuts": 1.0
+    },
+    "nuts_rerun": {
+      "max_abs_center_shift_nuts_widths": 0.04058796040002105,
+      "max_width_ratio_to_nuts": 1.011902910231365,
+      "median_width_ratio_to_nuts": 0.9839194258487292,
+      "min_width_ratio_to_nuts": 0.9525763864195106
+    }
+  },
+  "tolerance": 0.0005,
+  "verdict": "reproduced"
+}

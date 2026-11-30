@@ -28,6 +28,7 @@ INTERCEPT_PRIOR_SCALE = 10.0
 
 Data = Mapping[str, np.ndarray]
 Parameters = Mapping[str, np.ndarray]
+TensorParameters = Mapping[str, np.ndarray | torch.Tensor]
 
 
 def numpyro_model(data: Data) -> None:
@@ -70,6 +71,23 @@ def torch_log_joint(data: Data, parameters: Parameters) -> float:
     Returns:
         Scalar log likelihood plus fixed Normal weight-prior log density.
     """
+    return float(torch_log_joint_tensor(data, parameters))
+
+
+def torch_log_joint_tensor(data: Data, parameters: TensorParameters) -> torch.Tensor:
+    """Differentiable form of :func:`torch_log_joint` (GitHub #186).
+
+    Float64 tensors that require grad pass through ``torch.as_tensor``
+    unchanged, so curvature fits differentiate exactly this log joint.
+
+    Args:
+        data: Arrays ``x1``, ``x2``, and ``y`` with one value per observation.
+        parameters: Two-vectors ``x1_weight``, ``x2_weight``, and ``intercept``
+            ordered as location then raw scale; arrays or float64 tensors.
+
+    Returns:
+        Scalar float64 tensor: log likelihood plus weight-prior log density.
+    """
     tensors = {
         name: torch.as_tensor(value, dtype=torch.float64)
         for name, value in parameters.items()
@@ -96,7 +114,7 @@ def torch_log_joint(data: Data, parameters: Parameters) -> float:
     log_prior = feature_prior.log_prob(tensors["x1_weight"]).sum()
     log_prior = log_prior + feature_prior.log_prob(tensors["x2_weight"]).sum()
     log_prior = log_prior + intercept_prior.log_prob(tensors["intercept"]).sum()
-    return float(log_likelihood + log_prior)
+    return log_likelihood + log_prior
 
 
 def jax_log_joint(data: Data, parameters: Parameters) -> float:

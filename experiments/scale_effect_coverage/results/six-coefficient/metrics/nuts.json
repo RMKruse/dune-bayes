@@ -1,0 +1,62 @@
+{
+  "archived": {
+    "chains": 4,
+    "divergences": 0,
+    "ess_bulk_min": 1330.4240579230996,
+    "r_hat_max": 1.0037415328129553,
+    "samples_per_chain": 750,
+    "warmup": 750
+  },
+  "archived_passes_contract": true,
+  "contract": {
+    "divergences_at_most": 0,
+    "ess_bulk_at_least": 400,
+    "r_hat_at_most": 1.01
+  },
+  "rerun": {
+    "chains": 4,
+    "divergences": 0,
+    "ess_bulk_min": 1404.0503084419536,
+    "r_hat_max": 1.003626177594486,
+    "samples_per_chain": 750,
+    "warmup": 750
+  },
+  "rerun_max_abs_difference": 0.027515471503223865,
+  "rerun_minus_archived": {
+    "intercept[loc]": {
+      "center": 0.0007506655792311467,
+      "lower": 0.003536610136967988,
+      "upper": 0.00020500944147761047
+    },
+    "intercept[raw_scale]": {
+      "center": 0.0037189180755057283,
+      "lower": 0.0068773818010435805,
+      "upper": -0.004507364098475575
+    },
+    "x1_weight[loc]": {
+      "center": -0.01021259197967328,
+      "lower": -0.010390485003971106,
+      "upper": -0.006902189006997572
+    },
+    "x1_weight[raw_scale]": {
+      "center": 0.014717255241976479,
+      "lower": 0.0063829890430247005,
+      "upper": 0.005279814099595697
+    },
+    "x2_weight[loc]": {
+      "center": 0.012825920608765862,
+      "lower": 0.01201815948926832,
+      "upper": 0.00834845360802694
+    },
+    "x2_weight[raw_scale]": {
+      "center": -0.015965577475235637,
+      "lower": 0.0006973194810460381,
+      "upper": -0.027515471503223865
+    }
+  },
+  "rerun_passes_contract": true,
+  "versions": {
+    "jax": "0.7.1",
+    "numpyro": "0.21.0"
+  }
+}
