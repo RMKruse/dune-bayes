@@ -1,0 +1,43 @@
+# Six-coefficient curvature reproduction (Wayfinder map #184, GitHub #186).
+# Illustrative only: protocol v1 gates no outcome on it. It reuses the archived
+# hmc_agreement model, data, priors, and NUTS settings, and touches no study
+# pilot or confirmation seed.
+experiment: scale_effect_coverage_six_coefficient
+# Harness seed only. The curvature fit is deterministic, and the NUTS rerun
+# takes the archived PRNG key from the reference config.
+seed: 101
+reference:
+  # Relative to the repository root.
+  config: experiments/hmc_agreement/config.yaml
+  canonical: experiments/hmc_agreement/results/canonical
+mode_fit:
+  # Start at the prior mean (all zeros); no data-dependent initialization.
+  max_lbfgs_iterations: 1000
+  max_newton_steps: 50
+  # Newton decrement, in posterior-sd units.
+  decrement_tolerance: 1.0e-8
+curvature:
+  solve_residual_tolerance: 1.0e-8
+parity:
+  # Float64 routes throughout; 1e-10 isolates formula disagreement from the
+  # last-bit differences between torch and JAX, as in the archived study.
+  log_joint_atol: 1.0e-10
+  # Relative to the largest curvature entry.
+  hessian_rtol: 1.0e-10
+# The archived study's pre-registered NUTS contract (hmc_agreement README).
+nuts_contract:
+  r_hat_at_most: 1.01
+  ess_bulk_at_least: 400
+  divergences_at_most: 0
+exploratory:
+  parameter: "x2_weight[raw_scale]"
+  # Endpoints were quoted to three decimals in GitHub #186, so a reproduction
+  # must agree to half a unit in the last place.
+  tolerance: 5.0e-4
+  intervals:
+    mean_field: [0.023, 0.295]
+    nuts: [-0.139, 0.456]
+    full_curvature: [-0.128, 0.448]
+artifacts:
+  root: runs
+  run_name: six-coefficient

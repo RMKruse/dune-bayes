@@ -359,6 +359,14 @@ secondary, biased evidence proxy. No literal Bayes Factors (ADR-0001).
   many grid points) and from fixed-dataset posterior agreement with NUTS, which
   validates an approximation rather than frequentist calibration. A failed fit
   counts as a miss.
+- **Curvature approximation (diagonal / block / full curvature)** — a Gaussian
+  posterior centred at a mode of the log joint, whose precision is the negative
+  log-joint Hessian there. *Full curvature* keeps every cross-parameter term,
+  *block curvature* keeps only terms within each block (for example, one
+  feature's parameters), and *diagonal curvature* keeps none. Diagonal curvature
+  uses `1 / H_ii`, the conditional variance, not the diagonal of `H⁻¹`; like
+  mean-field VI, it therefore cannot represent cross-parameter posterior
+  covariance. _Avoid_ unqualified "Laplace" when the structure matters.
 - **Effect plot vs response plot (band-by-view)** — *per-feature effect plots*
   show a **centered, epistemic-only** credible ribbon (each posterior-sampled
   curve mean-centered over the data before quantiles; isolates shape uncertainty;

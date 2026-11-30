@@ -1,0 +1,30 @@
+{
+  "diagonal_curvature": {
+    "condition_number": 5.6359359432003515,
+    "min_eigenvalue": 123.76792073825563,
+    "positive_definite": true,
+    "solve_residual": 2.220446049250313e-16,
+    "status": "ok"
+  },
+  "full_curvature": {
+    "condition_number": 77.0256633361819,
+    "min_eigenvalue": 17.317399857237135,
+    "positive_definite": true,
+    "solve_residual": 9.168013570537425e-16,
+    "status": "ok"
+  },
+  "mode_fit": {
+    "gradient_max_abs": 2.955414845143278e-10,
+    "mode": {
+      "intercept[loc]": 0.336133905486428,
+      "intercept[raw_scale]": -0.5866929733745367,
+      "x1_weight[loc]": 0.9298245346362238,
+      "x1_weight[raw_scale]": -0.3234962544154881,
+      "x2_weight[loc]": -0.48641154455192487,
+      "x2_weight[raw_scale]": 0.16012950313504204
+    },
+    "newton_decrement": 2.9441440374347825e-11,
+    "newton_steps": 1,
+    "status": "converged"
+  }
+}

@@ -27,8 +27,10 @@ The paper-facing simulations currently include:
 - `disentanglement/`: dense/noisy versus sparse/quiet variance decomposition.
 - `uci_benchmark/`: shared-split UCI panel with NLL, CRPS, and PIT calibration.
 - `hmc_agreement/`: fixed-prior VI versus NumPyro NUTS effect-band validation.
-- `scale_effect_coverage/`: frozen protocol, shared DGP, and pilot timing for the
-  scale-effect contrast-coverage study (`PROTOCOL.md`, GitHub #184/#185).
+- `scale_effect_coverage/`: frozen protocol, shared DGP, pilot timing, curvature
+  approximations, and the six-coefficient NUTS reproduction for the
+  scale-effect contrast-coverage study (`PROTOCOL.md`, `README.md`, GitHub
+  #184–#186).
 
 ## Artifact convention
 
